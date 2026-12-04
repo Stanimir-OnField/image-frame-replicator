@@ -95,10 +95,12 @@ function ProductPage() {
         </div>
       </div>
 
-      <section className="mt-14 sm:mt-20">
-        <SectionHeading title="Подобни продукти" />
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">{similar.map((p) => <ProductCard key={p.id} product={p} />)}</div>
-      </section>
+      {similar.length > 0 && (
+        <section className="mt-14 sm:mt-20">
+          <SectionHeading title="Подобни продукти" />
+          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">{similar.map((p) => <ProductCard key={p.id} product={p} />)}</div>
+        </section>
+      )}
     </div>
   );
 }
